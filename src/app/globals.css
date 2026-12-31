@@ -107,7 +107,7 @@
     padding-block: 5rem 2rem;
   }
   .opening h1 { font-size: clamp(2.6rem, 5.6vw, 5.2rem); }
-  .opening p { max-width: 32rem; margin-block: 1.75rem 1.5rem; font-size: 1.25rem; color: var(--color-quiet); }
+  .opening p { max-width: 32rem; text-wrap: pretty; margin-block: 1.75rem 1.5rem; font-size: 1.25rem; color: var(--color-quiet); }
   .opening .slot { height: min(66vh, 35rem); }
 
   /* Tour: the side stays, the steps scroll */
@@ -140,6 +140,17 @@
     letter-spacing: -0.035em;
   }
   .titles span { display: block; font-size: 0.9375rem; line-height: 1.5; color: var(--color-quiet); }
+
+  .titles .position { margin-bottom: 0.35rem; color: var(--color-ink); }
+
+  .chapter {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    min-height: 70svh;
+  }
+  .chapter h2 { font-size: clamp(2.6rem, 5.6vw, 5.2rem); }
+  .chapter p { margin-top: 1rem; font-size: 1.25rem; color: var(--color-quiet); }
 
   .step {
     position: relative;
@@ -232,8 +243,10 @@
     .titles { flex: 1; margin: 0; }
     .titles b { margin: 0; font-size: 1.6rem; }
     .titles span { font-size: 0.875rem; }
-    .step { min-height: 0; padding-block: 3.5rem; scroll-margin-top: 6.5rem; }
-    #experience, #projects { scroll-margin-top: 6.5rem; }
+    .titles .position { margin: 0; }
+    .chapter { min-height: 20svh; padding-block: 3.5rem 1rem; }
+    .step { min-height: 0; padding-block: 3.5rem; scroll-margin-top: 8.25rem; }
+    #experience, #projects { scroll-margin-top: 8.25rem; }
     .closing, .contact { grid-template-columns: 1fr; gap: 3.5rem; }
     .closing { padding-top: 5rem; }
     .contact { padding-block: 5rem; }
