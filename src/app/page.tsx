@@ -1,97 +1,112 @@
+import { GuideHand } from "@/components/GuideHand";
+import { Hand } from "@/components/Hand";
+import { Step } from "@/components/Step";
+import { jobs, moreWork, profiles, projects, site, skills } from "@/content";
+import { POSES } from "@/lib/hand";
 
-import { getGithubProjects, getLeetCodeStats } from "@/lib/api";
-import { ProjectCarousel } from "@/components/ProjectCarousel";
-import { LeetCodeCard } from "@/components/LeetCodeCard";
-import { FadeIn } from "@/components/animations/FadeIn";
-import { TypeWriter } from "@/components/animations/TypeWriter";
-import { Download, ArrowRight } from "lucide-react";
-import Link from "next/link";
-import Image from "next/image";
-
-export default async function Home() {
-  const projects = await getGithubProjects();
-  const stats = await getLeetCodeStats();
-
+function Rows({ rows }: { rows: [string, string][] }) {
   return (
-    <div className="space-y-32 pb-20">
-      {/* Hero Section */}
-      <section className="relative min-h-[80vh] flex flex-row items-center justify-between gap-12 pt-20">
-        <FadeIn className="space-y-6 max-w-3xl z-10 flex-1">
-          <h1 className="text-5xl md:text-7xl font-bold tracking-tight">
-            Building <span className="text-emerald-green"><TypeWriter words={["digital experiences", "innovative solutions", "scalable apps", "AI-powered tools"]} /></span> that matter.
-          </h1>
-          <p className="text-xl text-white/60 leading-relaxed max-w-2xl">
-            I'm <span className="text-emerald-green font-semibold">Pranjal Upadhyay</span>, a Full Stack Developer passionate about solving complex problems and creating intuitive user interfaces.
-          </p>
+    <dl className="rows">
+      {rows.map(([term, detail]) => (
+        <div key={term}>
+          <dt>{term}</dt>
+          <dd>{detail}</dd>
+        </div>
+      ))}
+    </dl>
+  );
+}
 
-          <div className="flex items-center gap-4 pt-4">
-            <a
-              href="/resume.pdf"
-              download
-              className="flex items-center gap-2 px-6 py-3 bg-emerald-green text-dark-evergreen font-bold rounded-full hover:scale-105 transition-transform"
-            >
-              <Download className="w-5 h-5" /> Download Resume
-            </a>
-            <Link
-              href="#projects"
-              className="flex items-center gap-2 px-6 py-3 border border-white/20 rounded-full hover:bg-white/5 transition-colors"
-            >
-              View Projects <ArrowRight className="w-5 h-5" />
-            </Link>
+const structuredData = {
+  "@context": "https://schema.org",
+  "@type": "Person",
+  name: site.name,
+  url: site.url,
+  email: `mailto:${site.email}`,
+  jobTitle: jobs[0].meta[0],
+  worksFor: { "@type": "Organization", name: jobs[0].name },
+  alumniOf: { "@type": "CollegeOrUniversity", name: "Vellore Institute of Technology, Chennai" },
+  address: { "@type": "PostalAddress", addressLocality: "Hyderabad", addressCountry: "IN" },
+  sameAs: profiles.map((profile) => profile.href),
+};
+
+export default function Home() {
+  return (
+    <>
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(structuredData) }} />
+
+      <header className="site-header wrap">
+        <a className="home" href="#top">{site.name}</a>
+        <nav aria-label="Main">
+          <a href="#experience">Experience</a>
+          <a href="#projects">Projects</a>
+          <a href="#contact">Contact</a>
+          <a href={site.resume}>Résumé</a>
+        </nav>
+      </header>
+
+      <main className="wrap">
+        <section className="opening">
+          <div>
+            <h1>{site.headline}</h1>
+            <p>{site.intro}</p>
+            <a className="action" href="#experience">See my work</a>
           </div>
-        </FadeIn>
+          <div className="slot" data-slot="opening"><Hand pose={POSES.rest} /></div>
+        </section>
 
-        {/* Profile Sticker Image */}
-        <FadeIn delay={0.2} className="hidden lg:block relative z-10">
-          <div className="relative">
-            <Image
-              src="/profile-sticker.png"
-              alt="Pranjal Upadhyay"
-              width={400}
-              height={500}
-              className="object-contain drop-shadow-[0_0_30px_rgba(16,185,129,0.3)] hover:drop-shadow-[0_0_50px_rgba(16,185,129,0.5)] transition-all duration-300 hover:scale-105"
-              priority
-            />
+        <div className="tour" data-tour>
+          {/* Repeats each step's own heading beside the hand, so it is hidden from screen readers. */}
+          <div className="side" aria-hidden="true">
+            <div className="slot" data-slot="tour" />
+            <div className="titles">
+              {[...jobs, ...projects].map((entry, i) => (
+                <div key={entry.id} data-title={i === 0 ? "on" : "next"}>
+                  <b>{entry.name}</b>
+                  {entry.meta.map((line) => <span key={line}>{line}</span>)}
+                </div>
+              ))}
+            </div>
           </div>
-        </FadeIn>
-
-        {/* Abstract Background Decoration */}
-        <div className="absolute top-1/2 right-0 -translate-y-1/2 w-[500px] h-[500px] bg-emerald-green/10 rounded-full blur-[120px] -z-10" />
-      </section>
-
-      {/* Stats Section */}
-      <section id="stats" className="scroll-mt-24">
-        <FadeIn>
-          <div className="flex items-center gap-4 mb-12">
-            <h2 className="text-3xl font-bold">Coding Stats</h2>
-            <div className="h-px bg-white/10 flex-grow" />
+          <div>
+            <section id="experience" aria-labelledby="experience-title">
+              <h2 id="experience-title" className="sr-only">Experience</h2>
+              {jobs.map((job, i) => <Step key={job.id} entry={job} count={i + 1} />)}
+            </section>
+            <section id="projects" aria-labelledby="projects-title">
+              <h2 id="projects-title" className="sr-only">Projects</h2>
+              {projects.map((project, i) => <Step key={project.id} entry={project} count={i + 1} />)}
+            </section>
           </div>
-          <LeetCodeCard stats={stats} />
-        </FadeIn>
-      </section>
+        </div>
 
-      {/* Projects Section */}
-      <section id="projects" className="scroll-mt-24">
-        <FadeIn>
-          <div className="flex items-center gap-4 mb-12">
-            <h2 className="text-3xl font-bold">Featured Projects</h2>
-            <div className="h-px bg-white/10 flex-grow" />
+        <section className="closing">
+          <div>
+            <h2>More work</h2>
+            <Rows rows={moreWork} />
           </div>
-
-          <ProjectCarousel projects={projects} />
-
-          <div className="flex justify-center mt-12">
-            <a
-              href="https://github.com/lalbear"
-              target="_blank"
-              rel="noopener noreferrer"
-              className="text-emerald-green hover:underline underline-offset-4 flex items-center gap-2"
-            >
-              View all projects on GitHub <ArrowRight className="w-4 h-4" />
-            </a>
+          <div>
+            <h2>Skills and education</h2>
+            <Rows rows={skills} />
           </div>
-        </FadeIn>
-      </section>
-    </div>
+        </section>
+
+        <section id="contact" className="contact">
+          <div>
+            <h2>{site.contact}</h2>
+            <a className="email" href={`mailto:${site.email}`}>{site.email}</a>
+            <p className="profiles">
+              {profiles.map((profile) => (
+                <a key={profile.label} href={profile.href} target="_blank" rel="noopener noreferrer">{profile.label}</a>
+              ))}
+              <a href={site.resume}>Résumé</a>
+            </p>
+          </div>
+          <div className="slot" data-slot="contact" />
+        </section>
+      </main>
+
+      <GuideHand />
+    </>
   );
 }

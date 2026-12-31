@@ -1,40 +1,26 @@
-import type { Metadata } from "next";
-import { Geist, Geist_Mono } from "next/font/google";
+import type { Metadata, Viewport } from "next";
+import { Host_Grotesk } from "next/font/google";
+import { site } from "@/content";
 import "./globals.css";
-import { Navbar } from "@/components/Navbar";
-import { Footer } from "@/components/Footer";
 
-const geistSans = Geist({
-  variable: "--font-geist-sans",
-  subsets: ["latin"],
-});
-
-const geistMono = Geist_Mono({
-  variable: "--font-geist-mono",
-  subsets: ["latin"],
-});
+const hostGrotesk = Host_Grotesk({ variable: "--font-host-grotesk", subsets: ["latin"] });
 
 export const metadata: Metadata = {
-  title: "Pranjal Upadhyay | Portfolio",
-  description: "Full Stack Developer & Problem Solver",
+  metadataBase: new URL(site.url),
+  title: site.title,
+  description: site.description,
+  alternates: { canonical: "/" },
+  openGraph: { type: "website", url: "/", siteName: site.name, title: site.title, description: site.description },
+  twitter: { card: "summary_large_image", title: site.title, description: site.description },
 };
 
-export default function RootLayout({
-  children,
-}: Readonly<{
-  children: React.ReactNode;
-}>) {
+export const viewport: Viewport = { themeColor: "#FAFAF8" };
+
+export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
   return (
-    <html lang="en" className="scroll-smooth">
-      <body
-        className={`${geistSans.variable} ${geistMono.variable} antialiased bg-dark-evergreen text-mint-whisper selection:bg-emerald-green selection:text-dark-evergreen`}
-      >
-        <Navbar />
-        <main className="min-h-screen pt-20 px-6 max-w-7xl mx-auto">
-          {children}
-        </main>
-        <Footer />
-      </body>
+    // GuideHand marks <html> once it takes over from the static hand.
+    <html lang="en" id="top" className={hostGrotesk.variable} suppressHydrationWarning>
+      <body>{children}</body>
     </html>
   );
 }
