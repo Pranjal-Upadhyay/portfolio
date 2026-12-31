@@ -95,7 +95,9 @@ export function GuideHand() {
           title.dataset.title = i === showing ? "on" : i < showing ? "past" : "next";
         });
       }
-      const next = index < 0 || atContact ? POSES.open : COUNT[Number(steps[index].dataset.count) - 1];
+      // Chapter headings count as 0, so the hand opens and the count visibly restarts.
+      const count = index < 0 || atContact ? 0 : Number(steps[index].dataset.count);
+      const next = count ? COUNT[count - 1] : POSES.open;
       if (next !== goal) {
         goal = next;
         wake();

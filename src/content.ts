@@ -20,8 +20,9 @@ export const site = {
   title: "Pranjal Upadhyay, software engineer",
   description:
     "Software engineer in Hyderabad, India. Co-inventor of a sign language recognition system and builder of an offline-first app for fish farmers.",
-  headline: "I’ve built an app for fish farmers and software that reads sign language.",
-  intro: "Pranjal Upadhyay, software engineer at HCLTech in Hyderabad, India.",
+  headline: "I built software that reads sign language.",
+  intro:
+    "Pranjal Upadhyay, software engineer at HCLTech in Hyderabad, India. I’ve also built an offline app for fish farmers.",
   contact: "Have a role or a project in mind? Email me.",
   email: "pranjalup25@gmail.com",
   resume: "/resume.pdf",
@@ -117,6 +118,12 @@ export const projects: Entry[] = [
     link: { label: "See the UI Audit Pro code", href: "https://github.com/Pranjal-Upadhyay/ui-audit-pro" },
     visual: "audit",
   },
+];
+
+/** The two lists the hand counts through, in page order. */
+export const chapters = [
+  { id: "experience", title: "Experience", summary: "Where I’ve worked", entries: jobs },
+  { id: "projects", title: "Projects", summary: "Things I’ve built", entries: projects },
 ];
 
 export const moreWork: [string, string][] = [

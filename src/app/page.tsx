@@ -1,7 +1,8 @@
+import { Fragment } from "react";
 import { GuideHand } from "@/components/GuideHand";
 import { Hand } from "@/components/Hand";
 import { Step } from "@/components/Step";
-import { jobs, moreWork, profiles, projects, site, skills } from "@/content";
+import { chapters, jobs, moreWork, profiles, site, skills } from "@/content";
 import { POSES } from "@/lib/hand";
 
 function Rows({ rows }: { rows: [string, string][] }) {
@@ -60,23 +61,31 @@ export default function Home() {
           <div className="side" aria-hidden="true">
             <div className="slot" data-slot="tour" />
             <div className="titles">
-              {[...jobs, ...projects].map((entry, i) => (
-                <div key={entry.id} data-title={i === 0 ? "on" : "next"}>
-                  <b>{entry.name}</b>
-                  {entry.meta.map((line) => <span key={line}>{line}</span>)}
-                </div>
+              {chapters.map((chapter, c) => (
+                <Fragment key={chapter.id}>
+                  {/* Empty while the chapter's own heading is on screen. */}
+                  <div data-title={c === 0 ? "on" : "next"} />
+                  {chapter.entries.map((entry, i) => (
+                    <div key={entry.id} data-title="next">
+                      <span className="position">{chapter.title}, {i + 1} of {chapter.entries.length}</span>
+                      <b>{entry.name}</b>
+                      {entry.meta.map((line) => <span key={line}>{line}</span>)}
+                    </div>
+                  ))}
+                </Fragment>
               ))}
             </div>
           </div>
           <div>
-            <section id="experience" aria-labelledby="experience-title">
-              <h2 id="experience-title" className="sr-only">Experience</h2>
-              {jobs.map((job, i) => <Step key={job.id} entry={job} count={i + 1} />)}
-            </section>
-            <section id="projects" aria-labelledby="projects-title">
-              <h2 id="projects-title" className="sr-only">Projects</h2>
-              {projects.map((project, i) => <Step key={project.id} entry={project} count={i + 1} />)}
-            </section>
+            {chapters.map((chapter) => (
+              <section key={chapter.id} id={chapter.id} aria-labelledby={`${chapter.id}-title`}>
+                <header className="chapter" data-count={0}>
+                  <h2 id={`${chapter.id}-title`}>{chapter.title}</h2>
+                  <p>{chapter.summary}</p>
+                </header>
+                {chapter.entries.map((entry, i) => <Step key={entry.id} entry={entry} count={i + 1} />)}
+              </section>
+            ))}
           </div>
         </div>
 
